@@ -11,9 +11,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { useAuthStore } from '../../store/authStore';
-import { Input, Button } from '../../components/ui';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
+import { useAuthStore } from '../store/authStore';
+import { Input, Button } from '../components/ui';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
 
 export default function SignInScreen() {
   const router = useRouter();

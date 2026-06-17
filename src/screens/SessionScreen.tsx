@@ -13,14 +13,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
-import { useSessionStore } from '../../store/sessionStore';
-import { DrinkCup } from '../../components/DrinkCup';
-import { Button } from '../../components/ui';
-import { useSessionTimer } from '../../hooks/useSessionTimer';
-import { DRINK_OPTIONS } from '../../utils/drinks';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
-import { formatUnits } from '../../utils';
-import type { DrinkOption } from '../../types';
+import { useSessionStore } from '../store/sessionStore';
+import { DrinkCup } from '../components/DrinkCup';
+import { Button } from '../components/ui';
+import { useSessionTimer } from '../hooks/useSessionTimer';
+import { DRINK_OPTIONS } from '../utils/drinks';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
+import { formatUnits } from '../utils';
+import type { DrinkOption } from '../types';
 
 export default function SessionScreen() {
   const router = useRouter();

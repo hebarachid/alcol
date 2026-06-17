@@ -10,10 +10,10 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useAuthStore } from '../../store/authStore';
-import { useFeed } from '../../hooks/useFeed';
-import { FeedCard } from '../../components/FeedCard';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
+import { useAuthStore } from '../store/authStore';
+import { useFeed } from '../hooks/useFeed';
+import { FeedCard } from '../components/FeedCard';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
 
 export default function FeedScreen() {
   const user = useAuthStore((s) => s.user);

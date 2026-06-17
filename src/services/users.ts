@@ -3,6 +3,19 @@ import { User, UserStats, WeeklyStats } from '../types';
 import { subDays, startOfDay, format } from 'date-fns';
 
 export const userService = {
+  // ── Create profile ───────────────────────────────────────────────────────
+  async createProfile(userId: string, email: string | null, username: string, display_name: string) {
+    const { error } = await supabase.from('users').insert({
+      id: userId,
+      email,
+      username: username.toLowerCase(),
+      display_name,
+      level: 1,
+      xp: 0,
+    });
+    if (error) throw error;
+  },
+
   // ── Get profile ────────────────────────────────────────────────────────────
   async getProfile(userId: string): Promise<User> {
     const { data, error } = await supabase
@@ -119,7 +132,7 @@ export const userService = {
         .eq('user_id', userId),
       supabase.from('users')
         .select('id')
-        .gt('xp', supabase.from('users').select('xp').eq('id', userId).single())
+        .gt('xp', supabase.from('users').select('xp').eq('id', userId).maybeSingle())
         .limit(1000),
     ]);
 

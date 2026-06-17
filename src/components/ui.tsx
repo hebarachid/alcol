@@ -10,7 +10,7 @@ import {
   TextStyle,
   TextInputProps,
 } from 'react-native';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
 
 // ─── Button ───────────────────────────────────────────────────────────────────
 interface ButtonProps {

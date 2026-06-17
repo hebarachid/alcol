@@ -8,9 +8,9 @@ import {
   ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Session } from '../../types';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
-import { formatTimeAgo, formatDuration, formatUnits } from '../../utils';
+import { Session } from '../types';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
+import { formatTimeAgo, formatDuration, formatUnits } from '../utils';
 import { DrinkCup } from './DrinkCup';
 
 interface FeedCardProps {

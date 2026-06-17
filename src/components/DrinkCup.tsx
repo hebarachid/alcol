@@ -8,7 +8,7 @@ import Animated, {
   withSequence,
   Easing,
 } from 'react-native-reanimated';
-import { Colors, FontSize } from '../../theme';
+import { Colors, FontSize } from '../theme';
 
 interface DrinkCupProps {
   fillPercent: number;   // 0–100

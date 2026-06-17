@@ -14,7 +14,7 @@ export const authService = {
       .from('users')
       .select('id')
       .eq('username', username.toLowerCase())
-      .single();
+      .maybeSingle();
 
     if (existing) {
       throw new Error('Username already taken');
@@ -29,20 +29,6 @@ export const authService = {
     });
 
     if (error) throw error;
-
-    // Create profile row
-    if (data.user) {
-      const { error: profileError } = await supabase.from('users').insert({
-        id: data.user.id,
-        email,
-        username: username.toLowerCase(),
-        display_name,
-        level: 1,
-        xp: 0,
-      });
-      if (profileError) throw profileError;
-    }
-
     return data;
   },
 

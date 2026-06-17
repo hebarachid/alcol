@@ -7,9 +7,8 @@ import {
   Modal,
   Image,
 } from 'react-native';
-import { BlurView } from 'expo-blur';
-import { NearbyBar } from '../../types';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
+import { NearbyBar } from '../types';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
 
 interface CheckInModalProps {
   bar: NearbyBar;

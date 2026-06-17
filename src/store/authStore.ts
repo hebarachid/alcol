@@ -66,6 +66,30 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       await authService.signUp({ email, password, username, display_name: displayName });
+
+      // Try to create the profile only after the auth session/user is available.
+      const current = await authService.getCurrentUser();
+      if (current) {
+        await userService.createProfile(current.id, email, username, displayName);
+        // Refresh stored profile
+        const profile = await userService.getProfile(current.id);
+        set({ user: profile, isAuthenticated: true });
+      } else {
+        // Fallback: wait for SIGNED_IN event once
+        const { data: sub } = authService.onAuthStateChange(async (event, session) => {
+          if (event === 'SIGNED_IN' && session?.user) {
+            try {
+              await userService.createProfile(session.user.id, email, username, displayName);
+              const profile = await userService.getProfile(session.user.id);
+              set({ user: profile, isAuthenticated: true });
+            } catch (e) {
+              // ignore - store will pick up error elsewhere
+            }
+          }
+          // unsubscribe
+          sub?.subscription.unsubscribe();
+        });
+      }
     } catch (err: any) {
       set({ error: err.message, isLoading: false });
       throw err;

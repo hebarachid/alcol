@@ -110,6 +110,16 @@ export const sessionService = {
     const from = page * perPage;
     const to = from + perPage - 1;
 
+    // Resolve list of users the current user is following, then query sessions
+    const { data: followingData, error: followingError } = await supabase
+      .from('follows')
+      .select('following_id')
+      .eq('follower_id', userId);
+
+    if (followingError) throw followingError;
+
+    const followingIds = (followingData || []).map((f: any) => f.following_id);
+
     const { data, error } = await supabase
       .from('sessions')
       .select(`
@@ -122,13 +132,7 @@ export const sessionService = {
         has_cheered:cheers!inner(user_id)
       `)
       .eq('is_active', false)
-      .in(
-        'user_id',
-        supabase
-          .from('follows')
-          .select('following_id')
-          .eq('follower_id', userId)
-      )
+      .in('user_id', followingIds.length ? followingIds : ['__none__'])
       .order('ended_at', { ascending: false })
       .range(from, to);
 

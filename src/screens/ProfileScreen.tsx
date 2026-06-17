@@ -10,13 +10,13 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
-import { useAuthStore } from '../../store/authStore';
-import { userService } from '../../services/users';
-import { sessionService } from '../../services/sessions';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
-import { Button } from '../../components/ui';
-import { getLevel, getLevelTitle, LEVEL_THRESHOLDS } from '../../utils/drinks';
-import { formatDuration, formatDate, formatUnits } from '../../utils';
+import { useAuthStore } from '../store/authStore';
+import { userService } from '../services/users';
+import { sessionService } from '../services/sessions';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
+import { Button } from '../components/ui';
+import { getLevel, getLevelTitle, LEVEL_THRESHOLDS } from '../utils/drinks';
+import { formatDuration, formatDate, formatUnits } from '../utils';
 
 const BADGE_META: Record<string, { emoji: string; name: string }> = {
   first_round: { emoji: '🍺', name: 'First Round' },

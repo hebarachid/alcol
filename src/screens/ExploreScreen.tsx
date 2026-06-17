@@ -11,9 +11,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { barService } from '../../services/bars';
-import { userService } from '../../services/users';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
+import { barService } from '../services/bars';
+import { userService } from '../services/users';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
 
 type Tab = 'bars' | 'people';
 

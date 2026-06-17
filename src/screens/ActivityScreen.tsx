@@ -9,14 +9,14 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { useAuthStore } from '../../store/authStore';
-import { userService } from '../../services/users';
-import { sessionService } from '../../services/sessions';
-import { Colors, FontSize, Spacing, Radius } from '../../theme';
-import { UserStats, Session } from '../../types';
-import { formatDuration, formatDate } from '../../utils';
-import { formatUnits } from '../../utils';
-import { WEEKLY_UNIT_LIMIT } from '../../utils/drinks';
+import { useAuthStore } from '../store/authStore';
+import { userService } from '../services/users';
+import { sessionService } from '../services/sessions';
+import { Colors, FontSize, Spacing, Radius } from '../theme';
+import { UserStats, Session } from '../types';
+import { formatDuration, formatDate } from '../utils';
+import { formatUnits } from '../utils';
+import { WEEKLY_UNIT_LIMIT } from '../utils/drinks';
 
 export default function ActivityScreen() {
   const router = useRouter();

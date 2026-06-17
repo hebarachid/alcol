@@ -19,6 +19,21 @@ export function useBarDetection(enabled = true) {
     if (activeSession || showCheckinModal) return;
 
     try {
+      // Ensure we have permissions first
+      try {
+        const has = await locationService.hasPermissions();
+        if (!has) {
+          const granted = await locationService.requestPermissions();
+          if (!granted) {
+            console.warn('Bar detection skipped: location permission not granted');
+            return;
+          }
+        }
+      } catch (permErr) {
+        console.warn('Bar detection permission check failed:', permErr);
+        return;
+      }
+
       const coords = await locationService.getCurrentPosition();
 
       // Skip if we haven't moved enough

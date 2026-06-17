@@ -1,0 +1,86 @@
+{
+  "expo": {
+    "name": "Alcol",
+    "slug": "alcol",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": null,
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F0D0B"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.alcol.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Alcol uses your location to detect nearby bars and auto check-in.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Alcol uses your location in the background to detect when you arrive at a bar.",
+        "NSCameraUsageDescription": "Alcol needs camera access to take photos during your session.",
+        "NSPhotoLibraryUsageDescription": "Alcol needs photo library access to upload bar photos."
+      },
+      "config": {
+        "googleMapsApiKey": "YOUR_GOOGLE_MAPS_IOS_API_KEY"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F0D0B"
+      },
+      "package": "com.alcol.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "YOUR_GOOGLE_MAPS_ANDROID_API_KEY"
+        }
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Alcol uses your location to detect nearby bars.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Alcol needs camera access to take bar photos."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Alcol needs photo library access to upload images."
+        }
+      ]
+    ],
+    "scheme": "alcol",
+    "extra": {
+      "supabaseUrl": "YOUR_SUPABASE_URL",
+      "supabaseAnonKey": "YOUR_SUPABASE_ANON_KEY",
+      "googlePlacesApiKey": "YOUR_GOOGLE_PLACES_API_KEY",
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
+    }
+  }
+}
